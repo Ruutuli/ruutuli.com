@@ -195,7 +195,9 @@ export async function fetchPublicDriveFileWithApiKey(
   try {
     const res = await fetch(url, { redirect: "follow" });
     if (!res.ok) {
-      logger.warn("GalleryDrive", "fetchPublicDriveFileWithApiKey HTTP error", {
+      // 4xx is expected for non-public or non-binary files; the proxy falls back to CDN URLs.
+      const log = res.status >= 500 ? logger.warn : logger.debug;
+      log("GalleryDrive", "fetchPublicDriveFileWithApiKey HTTP error", {
         fileId,
         status: res.status,
       });
