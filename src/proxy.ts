@@ -2,8 +2,20 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { verifySessionToken, ADMIN_COOKIE, isAdminAuthConfigured } from "@/lib/admin/sessionToken";
 
+// Real server action IDs are long hex hashes; anything else in `Next-Action` is a probe,
+// and Next logs it as a server error instead of rejecting it.
+const SERVER_ACTION_ID_RE = /^[0-9a-f]{40,}$/i;
+
 export async function proxy(request: NextRequest) {
+  const actionId = request.headers.get("next-action");
+  if (actionId !== null && !SERVER_ACTION_ID_RE.test(actionId)) {
+    return new NextResponse(null, { status: 404 });
+  }
+
   const { pathname } = request.nextUrl;
+  if (!pathname.startsWith("/admin") && !pathname.startsWith("/api/admin")) {
+    return NextResponse.next();
+  }
 
   if (pathname.startsWith("/admin/login") || pathname.startsWith("/api/admin/login")) {
     return NextResponse.next();
@@ -41,5 +53,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*", "/api/admin", "/api/admin/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };

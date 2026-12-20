@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
+// Only the Dockerfile runs the standalone server; `npm start` (next start) needs the default output.
+const standalone = process.env.NEXT_OUTPUT_STANDALONE === "1";
+
 const nextConfig: NextConfig = {
-  output: "standalone",
+  ...(standalone ? { output: "standalone" as const } : {}),
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
