@@ -402,7 +402,7 @@ export default function AdminBuildTaskManager({ initialTasks, initialEvents, cos
                   key={event.id}
                   className={`rounded-2xl border transition-all ${
                     selected
-                      ? "border-closet-rose bg-gradient-to-br from-closet-blush/80 to-white shadow-closet ring-2 ring-closet-rose/30"
+                      ? "border-closet-rose bg-linear-to-br from-closet-blush/80 to-white shadow-closet ring-2 ring-closet-rose/30"
                       : "border-closet-pink/50 bg-white hover:border-closet-rose/40 hover:shadow-closet"
                   }`}
                 >
@@ -602,7 +602,7 @@ export default function AdminBuildTaskManager({ initialTasks, initialEvents, cos
                             type="checkbox"
                             checked={isBuildTaskDone(task)}
                             onChange={() => void toggleTaskComplete(task)}
-                            className="h-4 w-4 rounded border-closet-pink text-closet-rose"
+                            className="h-4 w-4 rounded-sm border-closet-pink text-closet-rose"
                             aria-label={`Mark ${task.label} complete`}
                           />
                         </td>
@@ -695,7 +695,7 @@ export default function AdminBuildTaskManager({ initialTasks, initialEvents, cos
                                 type="checkbox"
                                 checked={isBuildTaskDone(task)}
                                 onChange={() => void toggleTaskComplete(task)}
-                                className="h-4 w-4 rounded border-closet-pink text-closet-rose"
+                                className="h-4 w-4 rounded-sm border-closet-pink text-closet-rose"
                               />
                               <span className="sr-only">Mark complete</span>
                             </label>

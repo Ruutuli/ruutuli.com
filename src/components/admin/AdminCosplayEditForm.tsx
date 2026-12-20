@@ -376,7 +376,7 @@ export default function AdminCosplayEditForm({
           </Link>
           <div className="flex flex-wrap items-center gap-3">
             {isEditing && !isCosplayPlaceholderImage(form.characterArt) && charArtSrc && (
-              <div className="relative h-14 w-11 shrink-0 overflow-hidden rounded-xl border border-closet-pink/50 bg-closet-blush shadow-sm">
+              <div className="relative h-14 w-11 shrink-0 overflow-hidden rounded-xl border border-closet-pink/50 bg-closet-blush shadow-xs">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={charArtSrc} alt="" className="h-full w-full object-cover" />
               </div>
@@ -463,7 +463,7 @@ export default function AdminCosplayEditForm({
             onClick={() => setTab(t.id)}
             className={`shrink-0 rounded-t-xl px-4 py-2.5 text-sm font-bold transition-colors ${
               tab === t.id
-                ? "bg-white text-closet-rose shadow-sm ring-1 ring-closet-pink/50 ring-b-0"
+                ? "bg-white text-closet-rose shadow-xs ring-1 ring-closet-pink/50 ring-b-0"
                 : "text-closet-brown-light hover:bg-closet-blush/40 hover:text-closet-brown"
             }`}
           >
@@ -529,7 +529,7 @@ export default function AdminCosplayEditForm({
                 type="checkbox"
                 checked={!!form.spotlight}
                 onChange={(e) => update({ spotlight: e.target.checked })}
-                className="h-4 w-4 rounded border-closet-pink text-closet-rose focus:ring-closet-rose/30"
+                className="h-4 w-4 rounded-sm border-closet-pink text-closet-rose focus:ring-closet-rose/30"
               />
               <div>
                 <span className="text-sm font-semibold text-closet-brown">Featured spotlight on home page</span>
@@ -541,7 +541,7 @@ export default function AdminCosplayEditForm({
                 type="checkbox"
                 checked={!!form.featuredForMediaKit}
                 onChange={(e) => update({ featuredForMediaKit: e.target.checked })}
-                className="h-4 w-4 rounded border-closet-pink text-closet-rose focus:ring-closet-rose/30"
+                className="h-4 w-4 rounded-sm border-closet-pink text-closet-rose focus:ring-closet-rose/30"
               />
               <div>
                 <span className="text-sm font-semibold text-closet-brown">Featured on Media Kit</span>
@@ -599,7 +599,7 @@ export default function AdminCosplayEditForm({
       )}
 
       {/* Sticky save bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-closet-pink/50 bg-white/95 px-4 py-3 backdrop-blur-sm sm:px-6 lg:pl-[calc(16rem+2rem)]">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-closet-pink/50 bg-white/95 px-4 py-3 backdrop-blur-xs sm:px-6 lg:pl-72">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
           <p className="hidden text-sm text-closet-brown-light sm:block">
             {!canSave ? "Character and series are required" : "Changes are saved when you click Save"}

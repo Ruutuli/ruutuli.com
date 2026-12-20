@@ -290,7 +290,7 @@ export default function AdminTodosManager({
             onClick={() => setStatusFilter(opt.value)}
             className={`shrink-0 rounded-full px-4 py-2.5 text-sm font-bold transition ${
               statusFilter === opt.value
-                ? "bg-closet-rose text-white shadow-sm"
+                ? "bg-closet-rose text-white shadow-xs"
                 : "bg-white text-closet-brown ring-1 ring-closet-pink/50"
             }`}
           >
@@ -365,7 +365,7 @@ export default function AdminTodosManager({
                     <button
                       type="button"
                       onClick={() => setEditing(emptyTodo(cosplayId))}
-                      className="flex h-9 w-9 items-center justify-center rounded-xl bg-closet-rose text-white shadow-sm"
+                      className="flex h-9 w-9 items-center justify-center rounded-xl bg-closet-rose text-white shadow-xs"
                       aria-label={`Add to-do for ${character}`}
                     >
                       <IconPlus />

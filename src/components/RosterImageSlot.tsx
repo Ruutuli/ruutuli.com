@@ -4,7 +4,7 @@ import { ProxiedNextImage } from "./GoogleDriveImage";
 function RosterImageEmpty({ label, hint }: { label: string; hint?: string }) {
   const initial = label.trim().charAt(0).toUpperCase() || "?";
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-closet-blush via-white to-closet-peach/25 p-4">
+    <div className="absolute inset-0 flex flex-col items-center justify-center bg-linear-to-br from-closet-blush via-white to-closet-peach/25 p-4">
       <span className="font-display text-5xl font-bold text-closet-rose/25 sm:text-6xl">{initial}</span>
       {hint && (
         <span className="mt-2 text-center text-[10px] font-semibold uppercase tracking-wider text-closet-brown-light/60">

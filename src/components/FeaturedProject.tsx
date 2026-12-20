@@ -107,7 +107,7 @@ export default function FeaturedProject({
               sizes="(max-width: 1024px) 34vw, 240px"
               priority
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white via-white/25 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-white via-white/25 to-transparent" />
           </Link>
         </article>
       ) : (
@@ -178,7 +178,7 @@ export default function FeaturedProject({
               <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </SideCardIcon>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white via-white/25 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-white via-white/25 to-transparent" />
         </div>
       </Link>
     </div>

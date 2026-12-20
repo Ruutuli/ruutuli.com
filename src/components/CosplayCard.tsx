@@ -19,7 +19,7 @@ export default function CosplayCard({ cosplay, index }: CosplayCardProps) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <div className="relative aspect-[3/4] overflow-hidden">
+      <div className="relative aspect-3/4 overflow-hidden">
         <ProxiedNextImage
           src={cosplay.image}
           alt={`${cosplay.character} cosplay`}
@@ -28,9 +28,9 @@ export default function CosplayCard({ cosplay, index }: CosplayCardProps) {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         <div
-          className={`absolute inset-0 bg-gradient-to-t ${cosplay.accent} opacity-0 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-25`}
+          className={`absolute inset-0 bg-linear-to-t ${cosplay.accent} opacity-0 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-25`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-closet-brown/80 via-closet-brown/10 to-transparent opacity-70" />
+        <div className="absolute inset-0 bg-linear-to-t from-closet-brown/80 via-closet-brown/10 to-transparent opacity-70" />
 
         {cosplay.featured && (
           <span className="absolute left-4 top-4 rounded-full bg-closet-rose/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">

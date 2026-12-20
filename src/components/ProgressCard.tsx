@@ -52,7 +52,7 @@ export default function ProgressCard({ cosplay }: ProgressCardProps) {
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes="192px"
           />
-          <div className={`absolute inset-0 bg-gradient-to-r ${cosplay.accent} opacity-20 mix-blend-overlay`} />
+          <div className={`absolute inset-0 bg-linear-to-r ${cosplay.accent} opacity-20 mix-blend-overlay`} />
         </div>
 
         <div className="flex flex-1 flex-col p-6">

@@ -10,14 +10,14 @@ import { absoluteUrl, getSiteUrl } from "@/lib/siteUrl";
 
 const display = localFont({
   src: "../fonts/dk-display-patrol.otf",
-  variable: "--font-display",
+  variable: "--font-dk-display-patrol",
   display: "swap",
 });
 
 const sans = Outfit({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-sans",
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -123,7 +123,7 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`} data-scroll-behavior="smooth">
       <body className="font-sans">
         <script
           type="application/ld+json"

@@ -182,10 +182,10 @@ export default function AboutView() {
         </section>
 
         <div className="flex flex-wrap justify-center gap-3 pt-2 lg:justify-start">
-          <Link href="/roster" className="closet-btn-peach btn-shimmer !px-6 !py-2.5 text-sm">
+          <Link href="/roster" className="closet-btn-peach btn-shimmer px-6! py-2.5! text-sm">
             View Cosplays
           </Link>
-          <Link href="/contact" className="closet-btn-outline !px-6 !py-2.5 text-sm">
+          <Link href="/contact" className="closet-btn-outline px-6! py-2.5! text-sm">
             Contact
           </Link>
         </div>

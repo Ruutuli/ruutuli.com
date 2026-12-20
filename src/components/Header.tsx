@@ -50,7 +50,7 @@ export default function Header() {
       <div className="cosplan-shell">
         <div className="closet-header-bar transition-shadow duration-300 hover:shadow-closet-lg">
           <Link href="/" className="group flex min-w-0 shrink items-center gap-2 sm:gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:animate-wiggle">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-xs transition-transform duration-300 group-hover:scale-105 group-hover:animate-wiggle">
               <Image
                 src={siteConfig.assets.maki}
                 alt={siteConfig.name}

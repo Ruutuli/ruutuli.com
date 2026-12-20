@@ -145,11 +145,11 @@ function CosplayMobileRow({
       <div className="flex shrink-0 flex-col justify-center gap-1 border-l border-closet-pink/30 px-2 py-2">
         <Link
           href={`/admin/cosplays/${cosplay.id}/edit`}
-          className="admin-btn-ghost admin-btn-touch !min-h-[40px] !px-3 text-xs"
+          className="admin-btn-ghost admin-btn-touch min-h-[40px]! px-3! text-xs"
         >
           Edit
         </Link>
-        <AdminButton variant="danger" className="admin-btn-touch !min-h-[40px] !px-3 text-xs" onClick={onDelete}>
+        <AdminButton variant="danger" className="admin-btn-touch min-h-[40px]! px-3! text-xs" onClick={onDelete}>
           Delete
         </AdminButton>
       </div>
@@ -321,7 +321,7 @@ export default function AdminCosplayManager({ initial }: { initial?: Cosplay[] }
             value={sortBy}
             onChange={(v) => setSortBy(v as AdminSortBy)}
             options={ADMIN_SORT_OPTIONS}
-            className="w-full min-w-[11rem] sm:w-auto"
+            className="w-full min-w-44 sm:w-auto"
           />
           <div className="flex flex-wrap gap-2 pb-0.5">
             {(["all", ...STATUSES] as const).map((s) => (
@@ -406,7 +406,7 @@ export default function AdminCosplayManager({ initial }: { initial?: Cosplay[] }
                       label="Build"
                       {...columnSortState(sortBy, "character")}
                       onSort={() => handleColumnSort("character")}
-                      className="!px-5"
+                      className="px-5!"
                     />
                     <AdminTableSortHeader
                       label="Series"
@@ -429,7 +429,7 @@ export default function AdminCosplayManager({ initial }: { initial?: Cosplay[] }
                       onSort={() => handleColumnSort("cheers")}
                     />
                     <th className="px-4 py-3.5 font-bold">Spotlight</th>
-                    <AdminTableActionsHeader className="!px-5" />
+                    <AdminTableActionsHeader className="px-5!" />
                   </tr>
                 </AdminTableHead>
                 <tbody>
@@ -451,7 +451,7 @@ export default function AdminCosplayManager({ initial }: { initial?: Cosplay[] }
                                 type="button"
                                 onClick={() => moveBuild(c.id, -1)}
                                 disabled={reordering || customIndex <= 0}
-                                className="admin-btn-icon !h-7 !w-7 disabled:opacity-30"
+                                className="admin-btn-icon h-7! w-7! disabled:opacity-30"
                                 aria-label={`Move ${c.character} up`}
                               >
                                 ↑
@@ -460,7 +460,7 @@ export default function AdminCosplayManager({ initial }: { initial?: Cosplay[] }
                                 type="button"
                                 onClick={() => moveBuild(c.id, 1)}
                                 disabled={reordering || customIndex >= customOrder.length - 1}
-                                className="admin-btn-icon !h-7 !w-7 disabled:opacity-30"
+                                className="admin-btn-icon h-7! w-7! disabled:opacity-30"
                                 aria-label={`Move ${c.character} down`}
                               >
                                 ↓
@@ -524,7 +524,7 @@ export default function AdminCosplayManager({ initial }: { initial?: Cosplay[] }
                             <span className="text-closet-brown-light/40">—</span>
                           )}
                         </td>
-                        <AdminTableActionsCell className="!px-5">
+                        <AdminTableActionsCell className="px-5!">
                           <Link href={`/admin/cosplays/${c.id}/edit`} className="admin-btn-ghost mr-1 text-closet-rose">
                             Edit
                           </Link>

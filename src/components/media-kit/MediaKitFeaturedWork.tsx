@@ -33,7 +33,7 @@ export default function MediaKitFeaturedWork({
         </Link>
       </div>
       <div className="flex min-h-0 flex-1 flex-col">
-        <div className="cosplan-roster-scroll min-h-0 flex-1 sm:grid sm:grid-cols-2 sm:items-stretch lg:grid lg:h-full lg:min-h-0 lg:grid-cols-3 lg:gap-6 lg:[grid-template-rows:minmax(0,1fr)]">
+        <div className="cosplan-roster-scroll min-h-0 flex-1 sm:grid sm:grid-cols-2 sm:items-stretch lg:grid lg:h-full lg:min-h-0 lg:grid-cols-3 lg:gap-6 lg:grid-rows-[minmax(0,1fr)]">
           {cosplays.map((cosplay) => {
             const imageSrc = getCosplayDisplayImage(cosplay.image, ...cosplay.gallery, cosplay.characterArt);
             const credit = lookupPhotoCredit(cosplay.image, photoCredits);

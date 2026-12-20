@@ -51,7 +51,7 @@ export function AdminStatCard({
   };
 
   return (
-    <div className={`rounded-2xl border bg-gradient-to-br p-5 shadow-closet ${accents[accent]}`}>
+    <div className={`rounded-2xl border bg-linear-to-br p-5 shadow-closet ${accents[accent]}`}>
       <p className="text-xs font-bold uppercase tracking-wider text-closet-brown-light">{label}</p>
       <p className="mt-2 font-sans text-3xl font-bold text-closet-brown">{value}</p>
       {hint && <p className="mt-1 text-xs font-medium text-closet-brown-light">{hint}</p>}
@@ -89,7 +89,7 @@ export function AdminSearch({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="admin-input w-full !pl-11"
+        className="admin-input w-full pl-11!"
       />
     </div>
   );

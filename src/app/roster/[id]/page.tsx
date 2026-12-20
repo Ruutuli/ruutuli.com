@@ -103,7 +103,7 @@ export default async function CosplayBoardPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="closet-page !pt-4">
+      <div className="closet-page pt-4!">
         <CosplayBoard
           cosplay={enrichedCosplay}
           todos={todos}

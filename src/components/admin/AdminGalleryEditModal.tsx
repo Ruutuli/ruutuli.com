@@ -164,7 +164,7 @@ export default function AdminGalleryEditModal({
               key={item.driveFileId}
               src={getGalleryAdminImageSrc(item.viewUrl, { driveFileId: item.driveFileId, width: 800, version: resolveImageCacheVersion(item) })}
               alt=""
-              className="aspect-[3/4] w-full object-cover"
+              className="aspect-3/4 w-full object-cover"
               decoding="async"
             />
           </div>
@@ -181,7 +181,7 @@ export default function AdminGalleryEditModal({
               type="checkbox"
               checked={published}
               onChange={(e) => onPublishedChange(e.target.checked)}
-              className="h-4 w-4 rounded border-closet-pink text-closet-rose"
+              className="h-4 w-4 rounded-sm border-closet-pink text-closet-rose"
             />
             Live on site
           </label>
@@ -256,7 +256,7 @@ export default function AdminGalleryEditModal({
         {/* Main column — character first */}
         <div className="space-y-5">
           {/* 1. Character linking */}
-          <section className="rounded-2xl border-2 border-closet-rose/35 bg-gradient-to-br from-closet-blush/50 to-white p-4 sm:p-5">
+          <section className="rounded-2xl border-2 border-closet-rose/35 bg-linear-to-br from-closet-blush/50 to-white p-4 sm:p-5">
             <div className="mb-4">
               <p className="text-[10px] font-bold uppercase tracking-widest text-closet-rose">Step 1</p>
               <h3 className="font-sans text-lg font-bold text-closet-brown">Which character is this?</h3>
@@ -277,7 +277,7 @@ export default function AdminGalleryEditModal({
                       type="button"
                       disabled={linkingLocked}
                       onClick={() => onToggleCosplay(c.id)}
-                      className="flex items-center gap-2 rounded-xl border border-closet-rose/40 bg-white px-2 py-1.5 pr-3 shadow-sm transition hover:border-closet-rose hover:bg-closet-blush/30 disabled:opacity-50"
+                      className="flex items-center gap-2 rounded-xl border border-closet-rose/40 bg-white px-2 py-1.5 pr-3 shadow-xs transition hover:border-closet-rose hover:bg-closet-blush/30 disabled:opacity-50"
                     >
                       <div className="relative h-9 w-7 shrink-0 overflow-hidden rounded-md border border-closet-pink/40 bg-closet-blush">
                         <CosplayThumb src={c.characterArt} label={c.character} />
@@ -303,7 +303,7 @@ export default function AdminGalleryEditModal({
                   return (
                     <div
                       key={c.id}
-                      className="rounded-xl border border-closet-pink/60 bg-white p-3 shadow-sm"
+                      className="rounded-xl border border-closet-pink/60 bg-white p-3 shadow-xs"
                     >
                       <div className="mb-3 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2.5">
@@ -390,7 +390,7 @@ export default function AdminGalleryEditModal({
                       onClick={() => onToggleCosplay(c.id)}
                       className="flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left hover:bg-closet-blush/40 disabled:opacity-50"
                     >
-                      <div className="relative h-8 w-6 shrink-0 overflow-hidden rounded border border-closet-pink/40 bg-closet-blush">
+                      <div className="relative h-8 w-6 shrink-0 overflow-hidden rounded-sm border border-closet-pink/40 bg-closet-blush">
                         <CosplayThumb src={c.characterArt} label={c.character} />
                       </div>
                       <span className="min-w-0 flex-1 text-sm font-semibold text-closet-brown">

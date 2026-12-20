@@ -168,7 +168,7 @@ export default function CalendarView({ events, cosplays }: CalendarViewProps) {
                     key={dateKey}
                     type="button"
                     onClick={() => setSelectedDay(dateKey)}
-                    className={`relative flex aspect-square min-h-[2.25rem] flex-col items-center justify-center rounded-lg text-xs transition-all duration-200 sm:rounded-xl sm:text-sm ${
+                    className={`relative flex aspect-square min-h-9 flex-col items-center justify-center rounded-lg text-xs transition-all duration-200 sm:rounded-xl sm:text-sm ${
                       isSelected
                         ? "scale-105 bg-closet-pink font-semibold text-white shadow-md"
                         : isToday

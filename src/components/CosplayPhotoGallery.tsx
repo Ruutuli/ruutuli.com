@@ -26,7 +26,7 @@ function CreditOverlay({
     <>
       {hasCredit && (
         <>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-closet-brown/80 via-closet-brown/10 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-closet-brown/80 via-closet-brown/10 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
           <div
             className={`pointer-events-none absolute inset-x-0 bottom-0 text-white ${
               compact ? "px-2.5 pb-2 pt-8" : "px-3.5 pb-3.5 pt-12 sm:px-4 sm:pb-4"
@@ -53,7 +53,7 @@ function CreditOverlay({
           </div>
         </>
       )}
-      <span className="pointer-events-none absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/70 bg-closet-brown/45 text-white opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:h-9 sm:w-9">
+      <span className="pointer-events-none absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/70 bg-closet-brown/45 text-white opacity-0 backdrop-blur-xs transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:h-9 sm:w-9">
         <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
           <path strokeLinecap="round" strokeLinejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
         </svg>
@@ -105,7 +105,7 @@ function PhotoLightbox({
 
   return (
     <div
-      className="fixed inset-0 z-[110] flex animate-fade-in items-center justify-center p-3 sm:p-6"
+      className="fixed inset-0 z-110 flex animate-fade-in items-center justify-center p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={`${characterName} photo ${index + 1} of ${photos.length}`}
@@ -186,10 +186,10 @@ function PhotoLightbox({
 
         {hasMultiple && (
           <div className="flex items-center justify-between gap-3 border-t border-closet-pink/40 px-4 py-3 sm:hidden">
-            <button type="button" className="closet-btn-outline !py-1.5 !text-xs" onClick={goPrev}>
+            <button type="button" className="closet-btn-outline py-1.5! text-xs!" onClick={goPrev}>
               Previous
             </button>
-            <button type="button" className="closet-btn !py-1.5 !text-xs" onClick={goNext}>
+            <button type="button" className="closet-btn py-1.5! text-xs!" onClick={goNext}>
               Next
             </button>
           </div>
@@ -264,9 +264,9 @@ export default function CosplayPhotoGallery({
               key={`${src}-${i}`}
               type="button"
               onClick={() => setLightboxIndex(i)}
-              className={`group relative overflow-hidden rounded-2xl border border-closet-pink/50 bg-closet-blush/30 text-left shadow-closet transition duration-300 hover:-translate-y-0.5 hover:border-closet-rose/45 hover:shadow-closet-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-closet-rose/50 ${
+              className={`group relative overflow-hidden rounded-2xl border border-closet-pink/50 bg-closet-blush/30 text-left shadow-closet transition duration-300 hover:-translate-y-0.5 hover:border-closet-rose/45 hover:shadow-closet-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-closet-rose/50 ${
                 isFeaturedLead ? "col-span-2 row-span-2 min-h-[280px] lg:min-h-0" : ""
-              } ${variant === "compact" ? "aspect-square rounded-xl" : variant === "build" ? "aspect-[4/3] sm:aspect-[3/2]" : isFeaturedLead ? "min-h-[220px] sm:min-h-[260px]" : "aspect-[3/4] sm:aspect-[4/5]"}`}
+              } ${variant === "compact" ? "aspect-square rounded-xl" : variant === "build" ? "aspect-4/3 sm:aspect-3/2" : isFeaturedLead ? "min-h-[220px] sm:min-h-[260px]" : "aspect-3/4 sm:aspect-4/5"}`}
             >
               <ProxiedNextImage
                 src={src}

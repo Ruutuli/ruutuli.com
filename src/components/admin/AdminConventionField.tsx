@@ -50,7 +50,7 @@ export default function AdminConventionField({
     !extraOptions.some((o) => conventionsMatch(value, o));
 
   return (
-    <section className="rounded-2xl border-2 border-violet-300/60 bg-gradient-to-br from-violet-50/80 to-white p-4 sm:p-5">
+    <section className="rounded-2xl border-2 border-violet-300/60 bg-linear-to-br from-violet-50/80 to-white p-4 sm:p-5">
       <div className="mb-4">
         <p className="text-[10px] font-bold uppercase tracking-widest text-violet-600">Convention plan</p>
         <h3 className="font-sans text-lg font-bold text-closet-brown">Where are you wearing this?</h3>
