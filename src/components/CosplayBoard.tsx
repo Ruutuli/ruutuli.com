@@ -322,11 +322,11 @@ function SourceCard({ source }: { source: CosplaySource }) {
   const hasImage = !!source.image && !isCosplayPlaceholderImage(source.image);
 
   const cardClass =
-    "group flex h-full flex-col overflow-hidden rounded-2xl border border-closet-pink/45 bg-gradient-to-br from-white to-closet-blush/20 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-closet-rose/45 hover:shadow-closet-soft";
+    "group flex h-full flex-col overflow-hidden rounded-2xl border border-closet-pink/45 bg-linear-to-br from-white to-closet-blush/20 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-closet-rose/45 hover:shadow-closet-soft";
 
   const content = (
     <>
-      <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden border-b border-closet-pink/30 bg-closet-blush/35">
+      <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden border-b border-closet-pink/30 bg-closet-blush/35">
         {hasImage ? (
           <GoogleDriveImage
             src={source.image!}
@@ -344,7 +344,7 @@ function SourceCard({ source }: { source: CosplaySource }) {
           </div>
         )}
         {source.url ? (
-          <span className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/70 bg-white/90 text-closet-rose shadow-sm">
+          <span className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/70 bg-white/90 text-closet-rose shadow-xs">
             <ExternalLinkIcon />
           </span>
         ) : null}
@@ -395,7 +395,7 @@ function CosplaySourcesList({
   if (sources.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-closet-pink/60 bg-closet-blush/15 px-6 py-12 text-center">
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/80 text-closet-rose shadow-sm">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/80 text-closet-rose shadow-xs">
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden>
             <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101" />
             <path strokeLinecap="round" strokeLinejoin="round" d="M10.172 13.828a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
@@ -408,7 +408,7 @@ function CosplaySourcesList({
         {isAdmin ? (
           <Link
             href={`/admin/cosplays/${cosplayId}/edit?tab=sources`}
-            className="closet-btn-outline mt-5 !px-5 !py-2 !text-sm"
+            className="closet-btn-outline mt-5 px-5! py-2! text-sm!"
           >
             Add sources & links
           </Link>
@@ -624,7 +624,7 @@ export default function CosplayBoard({
           <span className="font-semibold text-closet-brown">{cosplay.character}</span>
         </nav>
         {isAdmin ? (
-          <Link href={`/admin/cosplays/${cosplay.id}/edit`} className="closet-btn-outline !py-1.5 !text-xs sm:!text-sm">
+          <Link href={`/admin/cosplays/${cosplay.id}/edit`} className="closet-btn-outline py-1.5! text-xs! sm:text-sm!">
             Edit
           </Link>
         ) : null}
@@ -709,14 +709,14 @@ export default function CosplayBoard({
               <button
                 type="button"
                 onClick={() => setTab("gallery")}
-                className="closet-btn !rounded-xl !px-5"
+                className="closet-btn rounded-xl! px-5!"
               >
                 View Gallery
               </button>
               <button
                 type="button"
                 onClick={() => setTab("todos")}
-                className="closet-btn-outline !rounded-xl !border-closet-rose/50 !px-5 !py-2.5 !text-sm"
+                className="closet-btn-outline rounded-xl! border-closet-rose/50! px-5! py-2.5! text-sm!"
               >
                 To-Do List
                 {openTasks.length > 0 ? ` (${openTasks.length})` : ""}

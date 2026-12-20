@@ -310,7 +310,7 @@ export default function AdminMediaKitForm({
               type="checkbox"
               checked={settings.showLocationPublicly}
               onChange={(e) => update({ showLocationPublicly: e.target.checked })}
-              className="h-4 w-4 rounded border-closet-pink text-closet-rose"
+              className="h-4 w-4 rounded-sm border-closet-pink text-closet-rose"
             />
             <span className="text-sm font-semibold text-closet-brown">Show location publicly</span>
           </label>
@@ -386,7 +386,7 @@ export default function AdminMediaKitForm({
                   type="checkbox"
                   checked={platform.enabled}
                   onChange={(e) => updatePlatform(platform.id, { enabled: e.target.checked })}
-                  className="h-4 w-4 rounded border-closet-pink text-closet-rose"
+                  className="h-4 w-4 rounded-sm border-closet-pink text-closet-rose"
                 />
                 <span className="text-sm font-bold text-closet-brown">{PLATFORM_LABELS[platform.id]}</span>
               </label>

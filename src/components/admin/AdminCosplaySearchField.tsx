@@ -66,7 +66,7 @@ export default function AdminCosplaySearchField({
       />
 
       {query.trim() && matches.length > 0 && (
-        <ul className="mt-2 max-h-48 overflow-y-auto rounded-xl border border-closet-pink/50 bg-white shadow-sm">
+        <ul className="mt-2 max-h-48 overflow-y-auto rounded-xl border border-closet-pink/50 bg-white shadow-xs">
           {matches.map((c) => {
             const active = c.id === valueId;
             return (

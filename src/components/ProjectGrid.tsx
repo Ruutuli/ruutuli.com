@@ -37,7 +37,7 @@ function RosterCard({ cosplay }: { cosplay: Cosplay }) {
         href={boardHref}
         className="cosplan-focus-ring group/card flex min-h-0 flex-1 flex-col transition-colors focus-visible:rounded-t-3xl"
       >
-        <div className="relative h-40 shrink-0 overflow-hidden bg-gradient-to-b from-closet-blush/40 via-white to-closet-peach/10 sm:h-44">
+        <div className="relative h-40 shrink-0 overflow-hidden bg-linear-to-b from-closet-blush/40 via-white to-closet-peach/10 sm:h-44">
           <RosterImageSlot
             src={imageSrc}
             alt={cosplay.character}
@@ -46,7 +46,7 @@ function RosterCard({ cosplay }: { cosplay: Cosplay }) {
             objectPosition={artPosition}
             sizes="(max-width: 640px) 82vw, (max-width: 1024px) 45vw, 280px"
           />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-closet-brown/80 via-closet-brown/35 to-transparent pt-10" />
+          <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-closet-brown/80 via-closet-brown/35 to-transparent pt-10" />
           <div className="absolute inset-x-0 bottom-0 p-3">
             <h3 className="font-sans text-lg font-bold text-white">{cosplay.character}</h3>
           </div>

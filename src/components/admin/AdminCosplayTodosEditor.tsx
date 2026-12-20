@@ -165,7 +165,7 @@ export default function AdminCosplayTodosEditor({
                   type="checkbox"
                   checked={isCosplayTodoDone(todo)}
                   onChange={() => toggleDone(todo)}
-                  className="h-4 w-4 rounded border-closet-pink text-closet-rose"
+                  className="h-4 w-4 rounded-sm border-closet-pink text-closet-rose"
                 />
                 <span className="sr-only">Mark complete</span>
               </label>

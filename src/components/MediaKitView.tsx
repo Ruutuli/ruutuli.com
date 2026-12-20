@@ -61,7 +61,7 @@ function SocialIconLink({ href, label, children }: { href: string; label: string
       target={href.startsWith("mailto:") ? undefined : "_blank"}
       rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
       aria-label={label}
-      className="cosplan-focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-closet-pink/50 bg-white text-closet-rose shadow-sm transition-all hover:-translate-y-0.5 hover:border-closet-rose/40 hover:shadow-closet"
+      className="cosplan-focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-closet-pink/50 bg-white text-closet-rose shadow-xs transition-all hover:-translate-y-0.5 hover:border-closet-rose/40 hover:shadow-closet"
     >
       {children}
     </a>
@@ -148,7 +148,7 @@ export default function MediaKitView({
       <section aria-labelledby="mediakit-hero-heading" className="animate-fade-up">
         <div className="closet-panel-outer overflow-visible">
           <div className="closet-panel-body grid items-center gap-8 p-5 sm:p-7 lg:grid-cols-2 lg:gap-10 lg:p-8">
-            <div className="order-1 lg:order-none">
+            <div className="order-1 lg:order-0">
               {mediaKit.eyebrow?.trim() && (
                 <p className="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-closet-rose sm:text-xs">
                   {mediaKit.eyebrow}
@@ -200,7 +200,7 @@ export default function MediaKitView({
               </div>
             </div>
 
-            <div className="order-2 lg:order-none">
+            <div className="order-2 lg:order-0">
               <MediaKitHeroCollage />
             </div>
           </div>

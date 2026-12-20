@@ -73,7 +73,7 @@ export default function AdminCosplaySourcesEditor({
 
       {sources.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-closet-pink/60 bg-closet-blush/10 px-5 py-10 text-center">
-          <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-white/80 text-closet-rose shadow-sm">
+          <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-white/80 text-closet-rose shadow-xs">
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden>
               <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101" />
               <path strokeLinecap="round" strokeLinejoin="round" d="M10.172 13.828a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
@@ -87,7 +87,7 @@ export default function AdminCosplaySourcesEditor({
           {sources.map((source, index) => (
             <li
               key={index}
-              className="group rounded-2xl border border-closet-pink/50 bg-gradient-to-br from-white to-closet-blush/15 p-4 shadow-sm"
+              className="group rounded-2xl border border-closet-pink/50 bg-linear-to-br from-white to-closet-blush/15 p-4 shadow-xs"
             >
               <div className="flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-2">
@@ -97,7 +97,7 @@ export default function AdminCosplaySourcesEditor({
                     onChange={(v) => updateSource(index, { label: v })}
                     placeholder="Wig, Makeup, Belt…"
                     list={SOURCE_ITEM_DATALIST_ID}
-                    className="min-w-0 flex-1 sm:max-w-[9rem]"
+                    className="min-w-0 flex-1 sm:max-w-36"
                   />
                   <button
                     type="button"

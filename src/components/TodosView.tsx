@@ -187,7 +187,7 @@ export default function TodosView({
               <select
                 value={cosplayFilter}
                 onChange={(e) => setCosplayFilter(e.target.value)}
-                className="closet-input w-full !py-2.5"
+                className="closet-input w-full py-2.5!"
                 aria-label="Filter by build"
               >
                 <option value="all">All builds</option>
@@ -213,7 +213,7 @@ export default function TodosView({
               placeholder="Task or character…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="closet-input w-full !py-2.5"
+              className="closet-input w-full py-2.5!"
             />
           </label>
         </div>
@@ -238,10 +238,10 @@ export default function TodosView({
               : (cosplay?.characterArtPosition ?? "center top");
             return (
               <section key={cosplayId} className="closet-panel-outer overflow-hidden">
-                <div className="closet-panel-header !items-center">
+                <div className="closet-panel-header items-center!">
                   <Link
                     href={`/roster/${cosplayId}`}
-                    className="relative h-14 w-12 shrink-0 overflow-hidden rounded-xl border border-closet-pink/50 bg-closet-blush/40 shadow-sm sm:h-16 sm:w-14"
+                    className="relative h-14 w-12 shrink-0 overflow-hidden rounded-xl border border-closet-pink/50 bg-closet-blush/40 shadow-xs sm:h-16 sm:w-14"
                     aria-label={`Open ${character} build page`}
                   >
                     <RosterImageSlot

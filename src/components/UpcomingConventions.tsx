@@ -10,8 +10,8 @@ const calendarIcon = (
 );
 
 const conBadgeStyles = [
-  "bg-gradient-to-br from-violet-400 to-violet-600 text-white",
-  "bg-gradient-to-br from-sky-400 to-blue-600 text-white",
+  "bg-linear-to-br from-violet-400 to-violet-600 text-white",
+  "bg-linear-to-br from-sky-400 to-blue-600 text-white",
 ];
 
 export default function UpcomingConventions({ events }: { events: ConEvent[] }) {

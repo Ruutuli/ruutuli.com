@@ -36,7 +36,7 @@ export default function Background() {
         aria-hidden
       />
 
-      <div className="absolute inset-0 bg-gradient-to-b from-cream-50/75 via-cream-100/82 to-cream-200/88" />
+      <div className="absolute inset-0 bg-linear-to-b from-cream-50/75 via-cream-100/82 to-cream-200/88" />
     </div>
   );
 }

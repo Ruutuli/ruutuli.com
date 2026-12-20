@@ -217,10 +217,10 @@ function WigMobileRow({
         </div>
       </button>
       <div className="flex shrink-0 flex-col justify-center gap-1 border-l border-closet-pink/30 px-2 py-2">
-        <AdminButton variant="ghost" className="admin-btn-touch !min-h-[40px] !px-3 text-xs" onClick={onEdit}>
+        <AdminButton variant="ghost" className="admin-btn-touch min-h-[40px]! px-3! text-xs" onClick={onEdit}>
           Edit
         </AdminButton>
-        <AdminButton variant="danger" className="admin-btn-touch !min-h-[40px] !px-3 text-xs" onClick={onRemove}>
+        <AdminButton variant="danger" className="admin-btn-touch min-h-[40px]! px-3! text-xs" onClick={onRemove}>
           Remove
         </AdminButton>
       </div>
@@ -652,7 +652,7 @@ export default function AdminWigManager({ initial }: { initial: Wig[] }) {
           <button
             type="button"
             onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
-            className="admin-btn-secondary admin-btn-touch shrink-0 !px-3"
+            className="admin-btn-secondary admin-btn-touch shrink-0 px-3!"
             title={sortDir === "asc" ? "Ascending" : "Descending"}
           >
             {sortDir === "asc" ? "↑" : "↓"}
@@ -790,7 +790,7 @@ export default function AdminWigManager({ initial }: { initial: Wig[] }) {
         </div>
       </div>
 
-      <AdminCard className="!overflow-visible">
+      <AdminCard className="overflow-visible!">
         {filtered.length === 0 ? (
           <AdminEmptyState
             title={wigs.length === 0 ? "No wigs yet" : "No wigs match your filters"}
@@ -862,7 +862,7 @@ export default function AdminWigManager({ initial }: { initial: Wig[] }) {
                   return (
                     <article
                       key={w.id}
-                      className={`group relative overflow-hidden rounded-xl border bg-gradient-to-br from-white to-closet-blush/20 shadow-sm ring-1 ${
+                      className={`group relative overflow-hidden rounded-xl border bg-linear-to-br from-white to-closet-blush/20 shadow-xs ring-1 ${
                         selected
                           ? "border-closet-rose ring-closet-rose/50"
                           : `border-closet-pink/50 ${brandRing}`
@@ -926,7 +926,7 @@ export default function AdminWigManager({ initial }: { initial: Wig[] }) {
               <AdminDataTable minWidth={760}>
                 <AdminTableHead>
                   <tr>
-                    <th className="w-10 !pl-4 !pr-1">
+                    <th className="w-10 pl-4! pr-1!">
                       <input
                         type="checkbox"
                         checked={pageAllSelected}
@@ -947,7 +947,7 @@ export default function AdminWigManager({ initial }: { initial: Wig[] }) {
                         onSort={() => toggleSort(key)}
                       />
                     ))}
-                    <AdminTableActionsHeader className="!px-5" />
+                    <AdminTableActionsHeader className="px-5!" />
                   </tr>
                 </AdminTableHead>
                 <tbody>
@@ -956,7 +956,7 @@ export default function AdminWigManager({ initial }: { initial: Wig[] }) {
                       key={w.id}
                       className={`group admin-table-row ${selectedIds.has(w.id) ? "bg-closet-blush/30" : ""}`}
                     >
-                      <td className="!pl-4 !pr-1 py-3.5">
+                      <td className="pl-4! pr-1! py-3.5">
                         <input
                           type="checkbox"
                           checked={selectedIds.has(w.id)}
@@ -978,7 +978,7 @@ export default function AdminWigManager({ initial }: { initial: Wig[] }) {
                           {w.style || "—"}
                         </span>
                       </td>
-                      <AdminTableActionsCell className="!px-5">
+                      <AdminTableActionsCell className="px-5!">
                         <div className="flex justify-end gap-1">
                           <AdminButton
                             variant="ghost"
@@ -1014,7 +1014,7 @@ export default function AdminWigManager({ initial }: { initial: Wig[] }) {
         )}
       </AdminCard>
 
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-closet-pink/60 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-closet-lg backdrop-blur-sm lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-closet-pink/60 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-closet-lg backdrop-blur-xs lg:hidden">
         <div className="mx-auto flex max-w-lg gap-2">
           <button
             type="button"
@@ -1025,7 +1025,7 @@ export default function AdminWigManager({ initial }: { initial: Wig[] }) {
           >
             Filters
           </button>
-          <AdminButton variant="primary" className="admin-btn-touch min-w-0 flex-[2] !py-3 text-base" onClick={openAddWig}>
+          <AdminButton variant="primary" className="admin-btn-touch min-w-0 flex-2 py-3! text-base" onClick={openAddWig}>
             <IconPlus />
             Add wig
           </AdminButton>

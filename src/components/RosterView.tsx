@@ -113,14 +113,14 @@ export default function RosterView({ cosplays }: { cosplays: Cosplay[] }) {
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
-          <label className="flex w-full flex-col gap-1.5 sm:max-w-[12rem]">
+          <label className="flex w-full flex-col gap-1.5 sm:max-w-48">
             <span className="text-xs font-semibold uppercase tracking-wide text-closet-brown-light">
               Sort by
             </span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as CosplaySortBy)}
-              className="closet-input w-full !py-2.5"
+              className="closet-input w-full py-2.5!"
               aria-label="Sort roster"
             >
               {COSPLAY_SORT_OPTIONS.map((option) => (
@@ -143,7 +143,7 @@ export default function RosterView({ cosplays }: { cosplays: Cosplay[] }) {
               placeholder="Character or series…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="closet-input w-full !py-2.5"
+              className="closet-input w-full py-2.5!"
             />
           </label>
         </div>

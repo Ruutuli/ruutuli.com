@@ -68,7 +68,7 @@ export function AdminCosplayMediaEditor({
               <p className="border-b border-amber-200/60 bg-white/80 px-3 py-1.5 text-center text-[10px] font-bold uppercase tracking-widest text-amber-800/80">
                 Reference · front
               </p>
-              <div className="relative aspect-[3/4] bg-closet-blush">
+              <div className="relative aspect-3/4 bg-closet-blush">
                 {hasCharArt ? (
                   <GoogleDriveImage
                     src={form.characterArt!}
@@ -96,7 +96,7 @@ export function AdminCosplayMediaEditor({
               <p className="border-b border-closet-pink/40 bg-white/80 px-3 py-1.5 text-center text-[10px] font-bold uppercase tracking-widest text-closet-rose/90">
                 Featured · back
               </p>
-              <div className="relative aspect-[3/4] bg-closet-blush">
+              <div className="relative aspect-3/4 bg-closet-blush">
                 {hasPhoto ? (
                   <GoogleDriveImage
                     src={form.image!}

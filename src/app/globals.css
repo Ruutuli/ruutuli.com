@@ -1,6 +1,595 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-cream-50: #fffbfb;
+  --color-cream-100: #fff4f6;
+  --color-cream-200: #fceaed;
+  --color-cream-300: #f5d6dc;
+
+  --color-closet-pink: rgb(232 154 171);
+  --color-closet-rose: rgb(217 89 112);
+  --color-closet-blush: rgb(251 232 236);
+  --color-closet-mauve: rgb(184 68 90);
+  --color-closet-brown: rgb(79 48 56);
+  --color-closet-brown-light: rgb(138 101 112);
+  --color-closet-surface: rgb(255 252 252);
+  --color-closet-peach: rgb(229 110 130);
+  --color-closet-peach-light: rgb(240 176 188);
+  --color-closet-peach-dark: rgb(217 89 112);
+  --color-closet-coral: rgb(217 89 112);
+
+  --font-display: var(--font-dk-display-patrol), Georgia, serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  --shadow-closet:
+    0 2px 8px rgba(79, 48, 56, 0.05), 0 8px 24px rgba(217, 89, 112, 0.1);
+  --shadow-closet-lg:
+    0 4px 12px rgba(79, 48, 56, 0.04), 0 16px 40px rgba(217, 89, 112, 0.14);
+  --shadow-closet-soft: 0 10px 30px rgba(217, 89, 112, 0.18);
+
+  --animate-fade-up: fadeUp 0.7s ease-out both;
+  --animate-fade-in: fadeIn 0.6s ease-out both;
+  --animate-fade-up-stagger: fadeUp 0.65s ease-out both;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-float-slow: float 6s ease-in-out infinite;
+  --animate-wiggle: wiggle 2.5s ease-in-out infinite;
+  --animate-sparkle: sparkle 2s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.5s ease-in-out infinite;
+  --animate-bounce-soft: bounceSoft 2s ease-in-out infinite;
+  --animate-scale-in: scaleIn 0.5s ease-out forwards;
+  --animate-progress-fill: progressFill 1s ease-out forwards;
+  --animate-pulse-soft: pulseSoft 2.5s ease-in-out infinite;
+  --animate-spin-slow: spinSlow 24s linear infinite;
+
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-2deg);
+    }
+    50% {
+      transform: rotate(2deg);
+    }
+  }
+  @keyframes sparkle {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(0.85);
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+  @keyframes bounceSoft {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes scaleIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes progressFill {
+    0% {
+      transform: scaleX(0);
+    }
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes pulseSoft {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(217, 89, 112, 0.25);
+    }
+    50% {
+      box-shadow: 0 0 0 6px rgba(217, 89, 112, 0);
+    }
+  }
+  @keyframes spinSlow {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility closet-shell {
+  /* Unified page shell — one max-width across all public pages */
+  @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8;
+}
+
+@utility cosplan-shell {
+  @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8;
+}
+
+@utility closet-page {
+  @apply space-y-8 pb-12 pt-4 sm:space-y-10 sm:pb-14 sm:pt-5;
+}
+
+@utility closet-header-bar {
+  @apply flex min-w-0 items-center justify-between gap-2 rounded-full border border-closet-rose/20 bg-closet-rose px-3 py-2.5 shadow-closet-lg sm:gap-4 sm:px-7 sm:py-3.5;
+
+  & .closet-nav-link {
+    @apply rounded-none bg-transparent px-3 py-1.5 text-sm font-medium tracking-wide text-white/90 shadow-none transition-all hover:bg-transparent hover:text-white;
+  }
+
+  & .closet-nav-link-active {
+    @apply bg-transparent text-white shadow-none hover:bg-transparent;
+    box-shadow: inset 0 -2px 0 0 white;
+  }
+}
+
+@utility closet-nav-link {
+  .closet-header-bar & {
+    @apply rounded-none bg-transparent px-3 py-1.5 text-sm font-medium tracking-wide text-white/90 shadow-none transition-all hover:bg-transparent hover:text-white;
+  }
+  @apply inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-closet-brown transition-colors hover:bg-closet-blush/60;
+}
+
+@utility closet-nav-link-active {
+  .closet-header-bar & {
+    @apply bg-transparent text-white shadow-none hover:bg-transparent;
+    box-shadow: inset 0 -2px 0 0 white;
+  }
+  @apply bg-closet-blush text-closet-brown;
+}
+
+@utility closet-header-btn {
+  @apply inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-closet-rose shadow-xs transition-all hover:bg-cream-50 hover:shadow-closet;
+}
+
+@utility closet-panel-outer {
+  @apply overflow-hidden rounded-3xl border border-closet-pink/60 bg-white shadow-closet-lg;
+}
+
+@utility closet-panel-header {
+  @apply flex items-center gap-3 border-b border-closet-pink/50 bg-closet-blush/70 px-5 py-4 sm:px-6;
+}
+
+@utility closet-panel-body {
+  @apply bg-white p-5 sm:p-6 lg:p-7;
+}
+
+@utility closet-btn-peach {
+  @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-closet-rose px-8 py-3.5 text-base font-bold text-white shadow-closet-soft transition-all hover:bg-closet-mauve hover:shadow-closet-lg active:scale-[0.98];
+
+  /* Gradient replaces solid bg — prevent closet-btn-peach hover:bg from fighting it */
+  &.btn-shimmer {
+    @apply bg-transparent hover:bg-transparent;
+  }
+}
+
+@utility closet-btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-closet-rose/40 bg-white/90 px-6 py-3 text-sm font-semibold text-closet-rose transition-all hover:border-closet-rose hover:bg-closet-blush/40;
+}
+
+@utility closet-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-closet-rose px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-closet-mauve;
+}
+
+@utility closet-progress-track {
+  @apply h-2.5 overflow-hidden rounded-full bg-closet-blush;
+}
+
+@utility closet-progress-fill {
+  @apply h-full origin-left rounded-full bg-linear-to-r from-closet-peach-light to-closet-rose;
+  animation: progressFill 0.9s ease-out forwards;
+}
+
+@utility closet-section-title {
+  @apply font-sans text-2xl font-bold tracking-tight text-closet-brown sm:text-3xl;
+}
+
+@utility closet-display-title {
+  /** Decorative only — homepage heroes, site name */
+  @apply font-display text-2xl font-bold text-closet-brown sm:text-3xl;
+}
+
+@utility closet-heading {
+  /** Readable UI headings — admin, roster, stats */
+  @apply font-sans text-xl font-bold tracking-tight text-closet-brown sm:text-2xl;
+}
+
+@utility cosplan-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+@utility cosplan-dashboard-top {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+@utility cosplan-focus-ring {
+  @apply outline-hidden transition-shadow focus-visible:ring-2 focus-visible:ring-closet-rose/50 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-100;
+}
+
+@utility cosplan-stat-card {
+  @apply flex flex-1 flex-col justify-between rounded-3xl border border-closet-pink/50 bg-white px-5 py-5 shadow-closet transition-shadow hover:shadow-closet-lg sm:px-6;
+}
+
+@utility cosplan-panel {
+  @apply rounded-3xl border border-closet-pink/50 bg-white shadow-closet-lg;
+}
+
+@utility cosplan-panel-header {
+  @apply flex items-center gap-2.5 border-b border-closet-pink/40 bg-closet-blush/40 px-5 py-3.5;
+}
+
+@utility cosplan-panel-body {
+  @apply p-5;
+}
+
+@utility cosplan-featured {
+  @apply overflow-hidden rounded-[1.75rem] border border-closet-pink/40 bg-white text-closet-brown shadow-closet;
+}
+
+@utility cosplan-project-card {
+  @apply overflow-hidden rounded-3xl border border-closet-pink/50 bg-white shadow-closet transition-all duration-300 hover:-translate-y-1 hover:shadow-closet-lg;
+}
+
+@utility cosplan-side-card {
+  @apply flex min-h-0 flex-1 flex-col rounded-3xl border border-closet-pink/40 bg-white p-5 shadow-closet transition-all duration-300 hover:-translate-y-0.5 hover:border-closet-rose/30 hover:shadow-closet-lg;
+}
+
+@utility cosplan-side-card-action {
+  @apply cosplan-focus-ring -mx-5 -mb-5 mt-auto flex items-center justify-between border-t border-closet-pink/35 px-5 py-4 text-sm font-semibold text-closet-rose transition-colors hover:bg-closet-blush/30 hover:text-closet-mauve;
+}
+
+@utility cosplan-roster-scroll {
+  @apply flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 sm:pt-0 lg:grid-cols-3;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(232 154 171 / 0.5) transparent;
+
+  & > * {
+    @apply w-[82%] shrink-0 snap-start sm:w-auto sm:shrink;
+  }
+}
+
+@utility cosplan-journal-panel {
+  @apply cosplan-panel flex h-full min-h-0 flex-col;
+}
+
+@utility closet-filter-pill {
+  @apply inline-flex min-h-[44px] items-center gap-1 rounded-full border-2 px-3.5 py-2 text-xs font-semibold transition-all duration-200 sm:min-h-0 sm:px-5 sm:py-2 sm:text-sm;
+}
+
+@utility closet-filter-pill-active {
+  @apply border-transparent bg-closet-rose text-white shadow-closet;
+}
+
+@utility closet-filter-pill-inactive {
+  @apply border-closet-pink/40 bg-white text-closet-brown hover:border-closet-rose/40 hover:bg-closet-blush/50;
+}
+
+@utility closet-input {
+  @apply rounded-full border-2 border-closet-blush/50 bg-white px-6 py-3 text-sm text-closet-brown shadow-xs transition-all duration-200 placeholder:text-closet-brown-light/50 focus:border-closet-rose/40 focus:outline-hidden focus:ring-2 focus:ring-closet-pink/30;
+
+  &:is(select) {
+    @apply cursor-pointer pr-10;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238A6570' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem 1rem;
+  }
+}
+
+@utility animate-stagger {
+  & > * {
+    opacity: 0;
+    animation: fadeUp 0.65s ease-out forwards;
+  }
+
+  & > *:nth-child(1) {
+    animation-delay: 0ms;
+  }
+  & > *:nth-child(2) {
+    animation-delay: 80ms;
+  }
+  & > *:nth-child(3) {
+    animation-delay: 160ms;
+  }
+  & > *:nth-child(4) {
+    animation-delay: 240ms;
+  }
+  & > *:nth-child(5) {
+    animation-delay: 320ms;
+  }
+  & > *:nth-child(6) {
+    animation-delay: 400ms;
+  }
+  & > *:nth-child(7) {
+    animation-delay: 480ms;
+  }
+  & > *:nth-child(8) {
+    animation-delay: 560ms;
+  }
+}
+
+@utility animate-stagger-safe {
+  /* Opacity-only stagger — safe for 3D flip cards (transform breaks preserve-3d) */
+  & > * {
+    opacity: 0;
+    animation: fadeIn 0.65s ease-out forwards;
+  }
+
+  & > *:nth-child(1) {
+    animation-delay: 0ms;
+  }
+  & > *:nth-child(2) {
+    animation-delay: 80ms;
+  }
+  & > *:nth-child(3) {
+    animation-delay: 160ms;
+  }
+  & > *:nth-child(4) {
+    animation-delay: 240ms;
+  }
+  & > *:nth-child(5) {
+    animation-delay: 320ms;
+  }
+  & > *:nth-child(6) {
+    animation-delay: 400ms;
+  }
+  & > *:nth-child(7) {
+    animation-delay: 480ms;
+  }
+  & > *:nth-child(8) {
+    animation-delay: 560ms;
+  }
+}
+
+@utility hero-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@utility btn-shimmer {
+  background-size: 200% auto;
+  background-image: linear-gradient(
+    90deg,
+    #d95970 0%,
+    #f0b0bc 50%,
+    #d95970 100%
+  );
+
+  /* Gradient replaces solid bg — prevent closet-btn-peach hover:bg from fighting it */
+  &.closet-btn-peach {
+    @apply bg-transparent hover:bg-transparent;
+  }
+
+  &:hover {
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+}
+
+@utility cosplan-brand {
+  @apply font-sans text-sm font-bold uppercase tracking-[0.18em] text-white sm:text-base;
+}
+
+@utility closet-card {
+  @apply rounded-2xl border border-closet-pink/50 bg-white shadow-closet;
+}
+
+@utility drop-shadow-closet-lg {
+  filter: drop-shadow(0 12px 24px rgba(217, 89, 112, 0.24));
+}
+
+@utility admin-input {
+  @apply rounded-xl border border-closet-pink/70 bg-white px-4 py-3 text-base text-closet-brown shadow-xs transition-colors placeholder:text-closet-brown-light/60 focus:border-closet-rose/50 focus:outline-hidden focus:ring-2 focus:ring-closet-rose/20 sm:py-2.5 sm:text-sm;
+
+  /* Custom chevron — native select arrows sit too far right with admin-input padding */
+  &:is(select) {
+    @apply cursor-pointer pr-10;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238A6570' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem 1rem;
+  }
+}
+
+@utility admin-select {
+  @apply cursor-pointer pr-10;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238A6570' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem 1rem;
+}
+
+@utility admin-select-sm {
+  @apply cursor-pointer rounded-md border border-closet-pink/40 bg-white py-1 pl-2 pr-7 text-xs font-semibold text-closet-brown-light;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238A6570' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.35rem center;
+  background-size: 0.75rem 0.75rem;
+}
+
+@utility admin-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-closet-rose px-4 py-2.5 text-sm font-bold text-white shadow-xs transition-all hover:bg-closet-mauve disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility admin-btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-closet-pink bg-white px-4 py-2.5 text-sm font-semibold text-closet-brown transition-all hover:border-closet-rose/40 hover:bg-closet-blush/30 disabled:opacity-60;
+}
+
+@utility admin-btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-closet-brown transition-colors hover:bg-closet-blush/50;
+}
+
+@utility admin-btn-danger {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50;
+}
+
+@utility admin-btn-icon {
+  @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-closet-brown-light transition-colors hover:bg-closet-blush/60 hover:text-closet-brown;
+}
+
+@utility admin-nav-link {
+  @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-closet-brown/80 transition-colors hover:bg-closet-blush/60 hover:text-closet-brown;
+}
+
+@utility admin-nav-link-active {
+  @apply bg-closet-rose text-white shadow-xs hover:bg-closet-rose hover:text-white;
+}
+
+@utility admin-table-row {
+  @apply border-t border-closet-pink/35 transition-colors hover:bg-closet-blush/25;
+}
+
+@utility admin-table-scroll {
+  @apply relative overflow-x-auto;
+  -webkit-overflow-scrolling: touch;
+
+  &::before {
+    content: '';
+    position: sticky;
+    top: 0;
+    bottom: 0;
+    width: 1rem;
+    pointer-events: none;
+    z-index: 5;
+    flex-shrink: 0;
+  }
+
+  &::after {
+    content: '';
+    position: sticky;
+    top: 0;
+    bottom: 0;
+    width: 1rem;
+    pointer-events: none;
+    z-index: 5;
+    flex-shrink: 0;
+  }
+}
+
+@utility admin-table {
+  @apply border-collapse;
+
+  & thead th {
+    @apply whitespace-nowrap;
+  }
+
+  & tbody tr:nth-child(even) {
+    @apply bg-closet-blush/10;
+  }
+
+  & tbody tr:hover {
+    @apply bg-closet-blush/25;
+  }
+
+  & td {
+    @apply align-middle;
+  }
+}
+
+@utility admin-modal-backdrop {
+  @apply fixed inset-0 z-50 flex items-end justify-center bg-closet-brown/45 p-0 backdrop-blur-xs sm:items-center sm:p-4;
+}
+
+@utility admin-modal {
+  @apply flex max-h-[94dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-closet-pink/70 bg-closet-surface shadow-closet-lg sm:max-h-[92vh] sm:rounded-3xl;
+}
+
+@utility admin-toast {
+  @apply fixed bottom-24 z-60 flex items-center gap-3 rounded-2xl bg-closet-brown px-5 py-3 text-sm font-semibold text-white shadow-closet-lg sm:bottom-6;
+}
+
+@utility admin-btn-touch {
+  @apply min-h-[44px] touch-manipulation;
+}
 
 @layer base {
   html {
@@ -16,362 +605,6 @@
 
   ::selection {
     @apply bg-closet-pink/80 text-closet-brown;
-  }
-}
-
-@layer components {
-  /* Unified page shell — one max-width across all public pages */
-  .closet-shell,
-  .cosplan-shell {
-    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8;
-  }
-
-  .closet-page {
-    @apply space-y-8 pb-12 pt-4 sm:space-y-10 sm:pb-14 sm:pt-5;
-  }
-
-  .closet-header-bar {
-    @apply flex min-w-0 items-center justify-between gap-2 rounded-full border border-closet-rose/20 bg-closet-rose px-3 py-2.5 shadow-closet-lg sm:gap-4 sm:px-7 sm:py-3.5;
-  }
-
-  .closet-header-bar .closet-nav-link {
-    @apply rounded-none bg-transparent px-3 py-1.5 text-sm font-medium tracking-wide text-white/90 shadow-none transition-all hover:bg-transparent hover:text-white;
-  }
-
-  .closet-header-bar .closet-nav-link-active {
-    @apply bg-transparent text-white shadow-none hover:bg-transparent;
-    box-shadow: inset 0 -2px 0 0 white;
-  }
-
-  .closet-nav-link {
-    @apply inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-closet-brown transition-colors hover:bg-closet-blush/60;
-  }
-
-  .closet-nav-link-active {
-    @apply bg-closet-blush text-closet-brown;
-  }
-
-  .closet-header-btn {
-    @apply inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-closet-rose shadow-sm transition-all hover:bg-cream-50 hover:shadow-closet;
-  }
-
-  .closet-panel-outer {
-    @apply overflow-hidden rounded-3xl border border-closet-pink/60 bg-white shadow-closet-lg;
-  }
-
-  .closet-panel-header {
-    @apply flex items-center gap-3 border-b border-closet-pink/50 bg-closet-blush/70 px-5 py-4 sm:px-6;
-  }
-
-  .closet-panel-body {
-    @apply bg-white p-5 sm:p-6 lg:p-7;
-  }
-
-  .closet-btn-peach {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-closet-rose px-8 py-3.5 text-base font-bold text-white shadow-closet-soft transition-all hover:bg-closet-mauve hover:shadow-closet-lg active:scale-[0.98];
-  }
-
-  .closet-btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-closet-rose/40 bg-white/90 px-6 py-3 text-sm font-semibold text-closet-rose transition-all hover:border-closet-rose hover:bg-closet-blush/40;
-  }
-
-  .closet-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-closet-rose px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-closet-mauve;
-  }
-
-  .closet-progress-track {
-    @apply h-2.5 overflow-hidden rounded-full bg-closet-blush;
-  }
-
-  .closet-progress-fill {
-    @apply h-full origin-left rounded-full bg-gradient-to-r from-closet-peach-light to-closet-rose;
-    animation: progressFill 0.9s ease-out forwards;
-  }
-
-  .closet-section-title {
-    @apply font-sans text-2xl font-bold tracking-tight text-closet-brown sm:text-3xl;
-  }
-
-  /** Decorative only — homepage heroes, site name */
-  .closet-display-title {
-    @apply font-display text-2xl font-bold text-closet-brown sm:text-3xl;
-  }
-
-  /** Readable UI headings — admin, roster, stats */
-  .closet-heading {
-    @apply font-sans text-xl font-bold tracking-tight text-closet-brown sm:text-2xl;
-  }
-
-  .cosplan-layout {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 1.5rem;
-    width: 100%;
-  }
-
-  .cosplan-dashboard-top {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 1.5rem;
-    width: 100%;
-  }
-
-  .cosplan-focus-ring {
-    @apply outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-closet-rose/50 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-100;
-  }
-
-  .cosplan-stat-card {
-    @apply flex flex-1 flex-col justify-between rounded-3xl border border-closet-pink/50 bg-white px-5 py-5 shadow-closet transition-shadow hover:shadow-closet-lg sm:px-6;
-  }
-
-  .cosplan-panel {
-    @apply rounded-3xl border border-closet-pink/50 bg-white shadow-closet-lg;
-  }
-
-  .cosplan-panel-header {
-    @apply flex items-center gap-2.5 border-b border-closet-pink/40 bg-closet-blush/40 px-5 py-3.5;
-  }
-
-  .cosplan-panel-body {
-    @apply p-5;
-  }
-
-  .cosplan-featured {
-    @apply overflow-hidden rounded-[1.75rem] border border-closet-pink/40 bg-white text-closet-brown shadow-closet;
-  }
-
-  .cosplan-project-card {
-    @apply overflow-hidden rounded-3xl border border-closet-pink/50 bg-white shadow-closet transition-all duration-300 hover:-translate-y-1 hover:shadow-closet-lg;
-  }
-
-  .cosplan-side-card {
-    @apply flex min-h-0 flex-1 flex-col rounded-3xl border border-closet-pink/40 bg-white p-5 shadow-closet transition-all duration-300 hover:-translate-y-0.5 hover:border-closet-rose/30 hover:shadow-closet-lg;
-  }
-
-  .cosplan-side-card-action {
-    @apply cosplan-focus-ring -mx-5 -mb-5 mt-auto flex items-center justify-between border-t border-closet-pink/35 px-5 py-4 text-sm font-semibold text-closet-rose transition-colors hover:bg-closet-blush/30 hover:text-closet-mauve;
-  }
-
-  .cosplan-roster-scroll {
-    @apply flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 sm:pt-0 lg:grid-cols-3;
-    scrollbar-width: thin;
-    scrollbar-color: rgb(232 154 171 / 0.5) transparent;
-  }
-
-  .cosplan-roster-scroll > * {
-    @apply w-[82%] shrink-0 snap-start sm:w-auto sm:shrink;
-  }
-
-  .cosplan-journal-panel {
-    @apply cosplan-panel flex h-full min-h-0 flex-col;
-  }
-
-  .closet-filter-pill {
-    @apply inline-flex min-h-[44px] items-center gap-1 rounded-full border-2 px-3.5 py-2 text-xs font-semibold transition-all duration-200 sm:min-h-0 sm:px-5 sm:py-2 sm:text-sm;
-  }
-
-  .closet-filter-pill-active {
-    @apply border-transparent bg-closet-rose text-white shadow-closet;
-  }
-
-  .closet-filter-pill-inactive {
-    @apply border-closet-pink/40 bg-white text-closet-brown hover:border-closet-rose/40 hover:bg-closet-blush/50;
-  }
-
-  .closet-input {
-    @apply rounded-full border-2 border-closet-blush/50 bg-white px-6 py-3 text-sm text-closet-brown shadow-sm transition-all duration-200 placeholder:text-closet-brown-light/50 focus:border-closet-rose/40 focus:outline-none focus:ring-2 focus:ring-closet-pink/30;
-  }
-
-  select.closet-input {
-    @apply cursor-pointer pr-10;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238A6570' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    background-size: 1rem 1rem;
-  }
-
-  .animate-stagger > * {
-    opacity: 0;
-    animation: fadeUp 0.65s ease-out forwards;
-  }
-
-  .animate-stagger > *:nth-child(1) { animation-delay: 0ms; }
-  .animate-stagger > *:nth-child(2) { animation-delay: 80ms; }
-  .animate-stagger > *:nth-child(3) { animation-delay: 160ms; }
-  .animate-stagger > *:nth-child(4) { animation-delay: 240ms; }
-  .animate-stagger > *:nth-child(5) { animation-delay: 320ms; }
-  .animate-stagger > *:nth-child(6) { animation-delay: 400ms; }
-  .animate-stagger > *:nth-child(7) { animation-delay: 480ms; }
-  .animate-stagger > *:nth-child(8) { animation-delay: 560ms; }
-
-  /* Opacity-only stagger — safe for 3D flip cards (transform breaks preserve-3d) */
-  .animate-stagger-safe > * {
-    opacity: 0;
-    animation: fadeIn 0.65s ease-out forwards;
-  }
-
-  .animate-stagger-safe > *:nth-child(1) { animation-delay: 0ms; }
-  .animate-stagger-safe > *:nth-child(2) { animation-delay: 80ms; }
-  .animate-stagger-safe > *:nth-child(3) { animation-delay: 160ms; }
-  .animate-stagger-safe > *:nth-child(4) { animation-delay: 240ms; }
-  .animate-stagger-safe > *:nth-child(5) { animation-delay: 320ms; }
-  .animate-stagger-safe > *:nth-child(6) { animation-delay: 400ms; }
-  .animate-stagger-safe > *:nth-child(7) { animation-delay: 480ms; }
-  .animate-stagger-safe > *:nth-child(8) { animation-delay: 560ms; }
-
-  .hero-float {
-    animation: float 4s ease-in-out infinite;
-  }
-
-  .btn-shimmer {
-    background-size: 200% auto;
-    background-image: linear-gradient(
-      90deg,
-      #d95970 0%,
-      #f0b0bc 50%,
-      #d95970 100%
-    );
-  }
-
-  /* Gradient replaces solid bg — prevent closet-btn-peach hover:bg from fighting it */
-  .closet-btn-peach.btn-shimmer {
-    @apply bg-transparent hover:bg-transparent;
-  }
-
-  .btn-shimmer:hover {
-    animation: shimmer 1.5s ease-in-out infinite;
-  }
-
-  .cosplan-brand {
-    @apply font-sans text-sm font-bold uppercase tracking-[0.18em] text-white sm:text-base;
-  }
-
-  .closet-card {
-    @apply rounded-2xl border border-closet-pink/50 bg-white shadow-closet;
-  }
-}
-
-@layer utilities {
-  .drop-shadow-closet-lg {
-    filter: drop-shadow(0 12px 24px rgba(217, 89, 112, 0.24));
-  }
-
-  .admin-input {
-    @apply rounded-xl border border-closet-pink/70 bg-white px-4 py-3 text-base text-closet-brown shadow-sm transition-colors placeholder:text-closet-brown-light/60 focus:border-closet-rose/50 focus:outline-none focus:ring-2 focus:ring-closet-rose/20 sm:py-2.5 sm:text-sm;
-  }
-
-  /* Custom chevron — native select arrows sit too far right with admin-input padding */
-  select.admin-input,
-  .admin-select {
-    @apply cursor-pointer pr-10;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238A6570' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.75rem center;
-    background-size: 1rem 1rem;
-  }
-
-  .admin-select-sm {
-    @apply cursor-pointer rounded-md border border-closet-pink/40 bg-white py-1 pl-2 pr-7 text-xs font-semibold text-closet-brown-light;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238A6570' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.35rem center;
-    background-size: 0.75rem 0.75rem;
-  }
-
-  .admin-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-closet-rose px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-closet-mauve disabled:cursor-not-allowed disabled:opacity-60;
-  }
-
-  .admin-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-closet-pink bg-white px-4 py-2.5 text-sm font-semibold text-closet-brown transition-all hover:border-closet-rose/40 hover:bg-closet-blush/30 disabled:opacity-60;
-  }
-
-  .admin-btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-closet-brown transition-colors hover:bg-closet-blush/50;
-  }
-
-  .admin-btn-danger {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50;
-  }
-
-  .admin-btn-icon {
-    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-closet-brown-light transition-colors hover:bg-closet-blush/60 hover:text-closet-brown;
-  }
-
-  .admin-nav-link {
-    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-closet-brown/80 transition-colors hover:bg-closet-blush/60 hover:text-closet-brown;
-  }
-
-  .admin-nav-link-active {
-    @apply bg-closet-rose text-white shadow-sm hover:bg-closet-rose hover:text-white;
-  }
-
-  .admin-table-row {
-    @apply border-t border-closet-pink/35 transition-colors hover:bg-closet-blush/25;
-  }
-
-  .admin-table-scroll {
-    @apply relative overflow-x-auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .admin-table-scroll::before,
-  .admin-table-scroll::after {
-    content: "";
-    position: sticky;
-    top: 0;
-    bottom: 0;
-    width: 1rem;
-    pointer-events: none;
-    z-index: 5;
-    flex-shrink: 0;
-  }
-
-  .admin-table {
-    @apply border-collapse;
-  }
-
-  .admin-table thead th {
-    @apply whitespace-nowrap;
-  }
-
-  .admin-table tbody tr:nth-child(even) {
-    @apply bg-closet-blush/10;
-  }
-
-  .admin-table tbody tr:hover {
-    @apply bg-closet-blush/25;
-  }
-
-  .admin-table td {
-    @apply align-middle;
-  }
-
-  .admin-modal-backdrop {
-    @apply fixed inset-0 z-50 flex items-end justify-center bg-closet-brown/45 p-0 backdrop-blur-sm sm:items-center sm:p-4;
-  }
-
-  .admin-modal {
-    @apply flex max-h-[94dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-closet-pink/70 bg-closet-surface shadow-closet-lg sm:max-h-[92vh] sm:rounded-3xl;
-  }
-
-  .admin-toast {
-    @apply fixed bottom-24 z-[60] flex items-center gap-3 rounded-2xl bg-closet-brown px-5 py-3 text-sm font-semibold text-white shadow-closet-lg sm:bottom-6;
-  }
-
-  .admin-btn-touch {
-    @apply min-h-[44px] touch-manipulation;
   }
 }
 

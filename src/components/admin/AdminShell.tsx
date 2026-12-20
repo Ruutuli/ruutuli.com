@@ -62,10 +62,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   return (
     <div className="min-h-screen bg-cream-100 lg:flex">
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-closet-pink/50 bg-white/80 backdrop-blur-sm lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-closet-pink/50 bg-white/80 backdrop-blur-xs lg:flex">
         <div className="border-b border-closet-pink/40 px-5 py-6">
           <div className="flex items-center gap-3">
-            <div className="relative h-10 w-10 overflow-hidden rounded-xl bg-closet-blush shadow-sm">
+            <div className="relative h-10 w-10 overflow-hidden rounded-xl bg-closet-blush shadow-xs">
               <Image src="/images/maki.png" alt="" fill className="object-cover" sizes="40px" />
             </div>
             <div>
@@ -100,7 +100,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="border-b border-closet-pink/50 bg-white/90 px-4 py-4 backdrop-blur-sm lg:hidden">
+        <header className="border-b border-closet-pink/50 bg-white/90 px-4 py-4 backdrop-blur-xs lg:hidden">
           <div className="mb-3 flex items-center justify-between">
             <div>
               <p className="font-display text-lg font-bold text-closet-brown">Ruutuli Admin</p>

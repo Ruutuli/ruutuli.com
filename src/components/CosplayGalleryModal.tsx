@@ -32,14 +32,14 @@ export default function CosplayGalleryModal({ cosplay, photoCredits = {}, onClos
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex animate-fade-in items-end justify-center sm:items-center"
+      className="fixed inset-0 z-100 flex animate-fade-in items-end justify-center sm:items-center"
       role="dialog"
       aria-modal="true"
       aria-label={`${cosplay.character} gallery`}
     >
       <button
         type="button"
-        className="absolute inset-0 bg-closet-brown/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-closet-brown/60 backdrop-blur-xs"
         onClick={onClose}
         aria-label="Close gallery"
       />

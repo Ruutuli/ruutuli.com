@@ -30,7 +30,7 @@ function CardMeta({ cosplay, subtitle }: { cosplay: Cosplay; subtitle?: string }
   const showOutfit = cosplay.outfit && cosplay.outfit.toLowerCase() !== "default";
 
   return (
-    <div className="flex min-h-[5rem] shrink-0 items-start justify-between gap-2 border-t border-closet-pink/40 bg-white px-3 py-3 sm:min-h-[5.25rem] sm:px-4 sm:py-3.5">
+    <div className="flex min-h-20 shrink-0 items-start justify-between gap-2 border-t border-closet-pink/40 bg-white px-3 py-3 sm:min-h-21 sm:px-4 sm:py-3.5">
       <div className="min-w-0 flex-1">
         <p className="truncate text-[10px] font-bold uppercase tracking-wider text-closet-rose sm:text-[11px]">
           {cosplay.series}
@@ -58,13 +58,13 @@ function StatusBadges({ cosplay, progress }: { cosplay: Cosplay; progress: numbe
   return (
     <>
       <span
-        className={`absolute left-2.5 top-2.5 z-10 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide shadow-sm sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-[11px] ${statusStyles[cosplay.status]}`}
+        className={`absolute left-2.5 top-2.5 z-10 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide shadow-xs sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-[11px] ${statusStyles[cosplay.status]}`}
       >
         {statusLabels[cosplay.status]}
       </span>
 
       {cosplay.status === "in-progress" && progress > 0 && (
-        <span className="absolute right-2.5 top-2.5 z-10 rounded-full border border-white/80 bg-white/95 px-2 py-1 text-[10px] font-bold tabular-nums text-closet-rose shadow-sm sm:right-3 sm:top-3 sm:text-xs">
+        <span className="absolute right-2.5 top-2.5 z-10 rounded-full border border-white/80 bg-white/95 px-2 py-1 text-[10px] font-bold tabular-nums text-closet-rose shadow-xs sm:right-3 sm:top-3 sm:text-xs">
           {progress}%
         </span>
       )}
@@ -162,7 +162,7 @@ export default function RosterFlipCard({ cosplay, initialCheerCount = 0 }: Roste
     <div className="group relative h-full">
       <Link
         href={`/roster/${cosplay.id}`}
-        className="roster-flip-card block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-closet-pink focus-visible:ring-offset-2"
+        className="roster-flip-card block h-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-closet-pink focus-visible:ring-offset-2"
         aria-label={`Open ${cosplay.character} build page`}
       >
         <div className="roster-flip-shell">

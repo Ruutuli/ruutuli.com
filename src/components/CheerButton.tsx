@@ -157,7 +157,7 @@ export default function CheerButton({
             ? "Thanks! Come back tomorrow to cheer again."
             : "Wanna see this finished? Cheer for it!"
         }
-        className={`inline-flex items-center gap-1 rounded-full border border-closet-pink/70 bg-white/95 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-closet-rose shadow-sm transition enabled:hover:border-closet-rose enabled:hover:bg-closet-blush disabled:cursor-default disabled:opacity-90 sm:px-2.5 sm:text-[11px] ${className}`}
+        className={`inline-flex items-center gap-1 rounded-full border border-closet-pink/70 bg-white/95 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-closet-rose shadow-xs transition enabled:hover:border-closet-rose enabled:hover:bg-closet-blush disabled:cursor-default disabled:opacity-90 sm:px-2.5 sm:text-[11px] ${className}`}
       >
         <span aria-hidden>{cheered ? "♥" : "♡"}</span>
         <span className="tabular-nums">{hydrated ? label : initialCount || "Cheer"}</span>
@@ -172,8 +172,8 @@ export default function CheerButton({
         onClick={onCheer}
         disabled={pending || cheered}
         aria-pressed={cheered}
-        className={`closet-btn !rounded-xl !px-5 disabled:cursor-default disabled:opacity-90 ${
-          cheered ? "!bg-closet-mauve/90" : ""
+        className={`closet-btn rounded-xl! px-5! disabled:cursor-default disabled:opacity-90 ${
+          cheered ? "bg-closet-mauve/90!" : ""
         }`}
       >
         {cheered ? "Thanks for the cheer!" : "Wanna see this finished?"}

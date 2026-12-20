@@ -172,7 +172,7 @@ export default function AdminDrivePicker({
   if (!open) return null;
 
   return (
-    <div className="admin-modal-backdrop z-[70]" onClick={onClose}>
+    <div className="admin-modal-backdrop z-70" onClick={onClose}>
       <div
         className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-closet-pink/70 bg-white shadow-closet-lg"
         onClick={(e) => e.stopPropagation()}
@@ -198,7 +198,7 @@ export default function AdminDrivePicker({
             <button
               type="button"
               onClick={() => goToBreadcrumb(-1)}
-              className="truncate rounded px-1.5 py-0.5 hover:bg-closet-blush/60 hover:text-closet-brown"
+              className="truncate rounded-sm px-1.5 py-0.5 hover:bg-closet-blush/60 hover:text-closet-brown"
             >
               [COS]
             </button>
@@ -208,7 +208,7 @@ export default function AdminDrivePicker({
                 <button
                   type="button"
                   onClick={() => goToBreadcrumb(index)}
-                  className="max-w-[140px] truncate rounded px-1.5 py-0.5 hover:bg-closet-blush/60 hover:text-closet-brown"
+                  className="max-w-[140px] truncate rounded-sm px-1.5 py-0.5 hover:bg-closet-blush/60 hover:text-closet-brown"
                 >
                   {item.name}
                 </button>
@@ -229,7 +229,7 @@ export default function AdminDrivePicker({
           {loading && (
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5">
               {Array.from({ length: 10 }).map((_, i) => (
-                <div key={i} className="aspect-[3/4] animate-pulse rounded-xl bg-closet-blush/60" />
+                <div key={i} className="aspect-3/4 animate-pulse rounded-xl bg-closet-blush/60" />
               ))}
             </div>
           )}
@@ -294,7 +294,7 @@ export default function AdminDrivePicker({
                           : "border-closet-pink/40 hover:border-closet-rose/50"
                       }`}
                     >
-                      <div className="aspect-[3/4] bg-closet-blush/40">
+                      <div className="aspect-3/4 bg-closet-blush/40">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={img.proxyUrl}
@@ -303,7 +303,7 @@ export default function AdminDrivePicker({
                           loading="lazy"
                         />
                       </div>
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-closet-brown/80 to-transparent px-2 pb-2 pt-6">
+                      <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-closet-brown/80 to-transparent px-2 pb-2 pt-6">
                         <p className="truncate text-[10px] font-semibold text-white">{img.name}</p>
                       </div>
                       {mode === "multiple" && isSelected && (

@@ -246,7 +246,7 @@ function AdminGalleryAddBar({
           }
         }}
         placeholder={placeholder}
-        className="admin-input min-w-[12rem] flex-1 py-2 text-sm"
+        className="admin-input min-w-48 flex-1 py-2 text-sm"
         onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), onAdd())}
       />
       <AdminButton variant="primary" onClick={onAdd} disabled={!urlInput.trim() || adding} className="text-xs">
@@ -330,7 +330,7 @@ export function AdminGalleryField({
             {value.map((url) => (
               <div
                 key={url}
-                className="group relative aspect-[3/4] overflow-hidden rounded-lg border border-closet-pink/50 bg-closet-blush"
+                className="group relative aspect-3/4 overflow-hidden rounded-lg border border-closet-pink/50 bg-closet-blush"
               >
                 <AdminThumbnail src={url} alt="" />
                 <button

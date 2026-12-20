@@ -63,17 +63,17 @@ export default async function ContactPage() {
               )}
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 {site.socials.instagram && (
-                  <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" className="closet-btn-outline !px-5 !py-2.5 text-sm">
+                  <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" className="closet-btn-outline px-5! py-2.5! text-sm">
                     Instagram
                   </a>
                 )}
                 {site.socials.tiktok && (
-                  <a href={site.socials.tiktok} target="_blank" rel="noopener noreferrer" className="closet-btn-outline !px-5 !py-2.5 text-sm">
+                  <a href={site.socials.tiktok} target="_blank" rel="noopener noreferrer" className="closet-btn-outline px-5! py-2.5! text-sm">
                     TikTok
                   </a>
                 )}
               </div>
-              <Link href="/media-kit" className="closet-btn-peach btn-shimmer inline-flex !px-6 !py-2.5 text-sm">
+              <Link href="/media-kit" className="closet-btn-peach btn-shimmer inline-flex px-6! py-2.5! text-sm">
                 View Media Kit
               </Link>
             </div>

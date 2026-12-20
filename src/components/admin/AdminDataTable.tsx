@@ -109,7 +109,7 @@ export function AdminTablePagination({
           type="button"
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
-          className="admin-btn-secondary admin-btn-touch !px-3 !py-2 text-xs disabled:opacity-40"
+          className="admin-btn-secondary admin-btn-touch px-3! py-2! text-xs disabled:opacity-40"
           aria-label="Previous page"
         >
           ← Prev
@@ -146,7 +146,7 @@ export function AdminTablePagination({
           type="button"
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
-          className="admin-btn-secondary admin-btn-touch !px-3 !py-2 text-xs disabled:opacity-40"
+          className="admin-btn-secondary admin-btn-touch px-3! py-2! text-xs disabled:opacity-40"
           aria-label="Next page"
         >
           Next →
@@ -191,7 +191,7 @@ export function AdminDataTable({
 
 export function AdminTableHead({ children }: { children: ReactNode }) {
   return (
-    <thead className="sticky top-0 z-10 bg-closet-blush/95 text-xs uppercase tracking-wide text-closet-brown-light backdrop-blur-sm">
+    <thead className="sticky top-0 z-10 bg-closet-blush/95 text-xs uppercase tracking-wide text-closet-brown-light backdrop-blur-xs">
       {children}
     </thead>
   );
@@ -260,7 +260,7 @@ export function AdminTableActionsHeader({ className = "" }: { className?: string
 export function AdminTableActionsCell({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <td
-      className={`sticky right-0 bg-white/95 px-4 py-3.5 text-right backdrop-blur-sm group-hover:bg-closet-blush/20 sm:bg-transparent sm:backdrop-blur-none ${className}`}
+      className={`sticky right-0 bg-white/95 px-4 py-3.5 text-right backdrop-blur-xs group-hover:bg-closet-blush/20 sm:bg-transparent sm:backdrop-blur-none ${className}`}
     >
       {children}
     </td>

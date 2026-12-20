@@ -34,7 +34,7 @@ export default function DashboardWelcome(_props: DashboardWelcomeProps) {
         </p>
 
         <div className="mt-5 flex justify-center lg:justify-start">
-          <Link href="/roster" className="closet-btn-peach btn-shimmer group !px-7 !py-3">
+          <Link href="/roster" className="closet-btn-peach btn-shimmer group px-7! py-3!">
             View Roster
             <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden>
               <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />

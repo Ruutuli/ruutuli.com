@@ -242,7 +242,7 @@ export function AdminCosplayPartsEditor({
           checked={row.owned}
           disabled={!filled || !trackProgress}
           onChange={(e) => updateSlot(row.key, { owned: e.target.checked })}
-          className={`h-4 w-4 shrink-0 rounded disabled:opacity-40 ${styles.checkbox} ${trackProgress ? "" : "hidden"}`}
+          className={`h-4 w-4 shrink-0 rounded-sm disabled:opacity-40 ${styles.checkbox} ${trackProgress ? "" : "hidden"}`}
           title={filled ? (row.owned ? "Owned" : "Not owned yet") : "Fill in a name first"}
         />
         <input
@@ -319,7 +319,7 @@ export function AdminCosplayPartsEditor({
             return (
               <section
                 key={section.category}
-                className={`rounded-xl border border-l-4 p-4 shadow-sm ${styles.card}`}
+                className={`rounded-xl border border-l-4 p-4 shadow-xs ${styles.card}`}
               >
                 <div className="mb-3 flex items-baseline justify-between gap-2">
                   <h4 className={`text-sm font-bold ${styles.header}`}>{section.label}</h4>

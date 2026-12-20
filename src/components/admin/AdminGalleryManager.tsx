@@ -1060,7 +1060,7 @@ export default function AdminGalleryManager({
                   type="checkbox"
                   checked={liveOnly}
                   onChange={(e) => toggleLiveOnly(e.target.checked)}
-                  className="h-4 w-4 rounded border-closet-pink text-closet-rose"
+                  className="h-4 w-4 rounded-sm border-closet-pink text-closet-rose"
                 />
                 Live photos only
               </label>
@@ -1069,7 +1069,7 @@ export default function AdminGalleryManager({
                   type="checkbox"
                   checked={hideLivePhotos}
                   onChange={(e) => toggleHideLivePhotos(e.target.checked)}
-                  className="h-4 w-4 rounded border-closet-pink text-closet-rose"
+                  className="h-4 w-4 rounded-sm border-closet-pink text-closet-rose"
                 />
                 Hide live photos
               </label>
@@ -1275,7 +1275,7 @@ export default function AdminGalleryManager({
         {loading && items.length === 0 ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {Array.from({ length: 12 }).map((_, i) => (
-              <div key={i} className="aspect-[3/4] animate-pulse rounded-xl bg-closet-blush/60" />
+              <div key={i} className="aspect-3/4 animate-pulse rounded-xl bg-closet-blush/60" />
             ))}
           </div>
         ) : items.length === 0 ? (
@@ -1309,7 +1309,7 @@ export default function AdminGalleryManager({
                       onClick={() => toggleSelected(item.id)}
                       className="block w-full text-left"
                     >
-                      <div className="aspect-[3/4] bg-closet-blush/40">
+                      <div className="aspect-3/4 bg-closet-blush/40">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={getGalleryAdminImageSrc(item.viewUrl, { driveFileId: item.driveFileId, width: ADMIN_GALLERY_THUMB_WIDTH, version: resolveImageCacheVersion(item) })}
@@ -1319,7 +1319,7 @@ export default function AdminGalleryManager({
                           decoding="async"
                         />
                       </div>
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-closet-brown/85 to-transparent px-2 pb-2 pt-8">
+                      <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-closet-brown/85 to-transparent px-2 pb-2 pt-8">
                         <p className="truncate text-[10px] font-semibold text-white">{item.name}</p>
                         {item.cosplayIds.length > 0 && (
                           <p className="truncate text-[9px] text-white/80">
@@ -1330,7 +1330,7 @@ export default function AdminGalleryManager({
                     </button>
                   ) : (
                   <button type="button" onClick={() => openEdit(item)} className="block w-full text-left">
-                    <div className="aspect-[3/4] bg-closet-blush/40">
+                    <div className="aspect-3/4 bg-closet-blush/40">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={getGalleryAdminImageSrc(item.viewUrl, { driveFileId: item.driveFileId, width: ADMIN_GALLERY_THUMB_WIDTH, version: resolveImageCacheVersion(item) })}
@@ -1340,7 +1340,7 @@ export default function AdminGalleryManager({
                         decoding="async"
                       />
                     </div>
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-closet-brown/85 to-transparent px-2 pb-2 pt-8">
+                    <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-closet-brown/85 to-transparent px-2 pb-2 pt-8">
                       <p className="truncate text-[10px] font-semibold text-white">{item.name}</p>
                       {item.folderName && (
                         <p className="truncate text-[9px] font-medium text-closet-peach/90">📁 {item.folderName}</p>
@@ -1363,7 +1363,7 @@ export default function AdminGalleryManager({
                     <div className="flex min-w-0 flex-wrap gap-1">
                       {selectMode && (
                         <span
-                          className={`pointer-events-none flex h-6 w-6 items-center justify-center rounded-full border-2 text-[11px] font-bold shadow-sm ${
+                          className={`pointer-events-none flex h-6 w-6 items-center justify-center rounded-full border-2 text-[11px] font-bold shadow-xs ${
                             isSelected
                               ? "border-white bg-closet-rose text-white"
                               : "border-white/90 bg-closet-brown/50 text-white"
@@ -1375,7 +1375,7 @@ export default function AdminGalleryManager({
                       )}
                       {!selectMode && item.gallerySection && (
                         <span
-                          className={`max-w-full truncate rounded-full px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white shadow-sm ${
+                          className={`max-w-full truncate rounded-full px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white shadow-xs ${
                             item.gallerySection === "build"
                               ? "bg-sky-600"
                               : item.gallerySection === "reference"
@@ -1392,7 +1392,7 @@ export default function AdminGalleryManager({
                       )}
                       {!selectMode && item.imageType && (
                         <span
-                          className={`max-w-full truncate rounded-full px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white shadow-sm ${
+                          className={`max-w-full truncate rounded-full px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white shadow-xs ${
                             item.imageType === "reference" ? "bg-amber-500" : "bg-closet-rose"
                           }`}
                         >
@@ -1400,7 +1400,7 @@ export default function AdminGalleryManager({
                         </span>
                       )}
                       {!selectMode && item.published && (
-                        <span className="rounded-full bg-emerald-500 px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm">
+                        <span className="rounded-full bg-emerald-500 px-1.5 py-0.5 text-[9px] font-bold text-white shadow-xs">
                           Live
                         </span>
                       )}
@@ -1491,7 +1491,7 @@ export default function AdminGalleryManager({
           }
         >
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
-            <div className="h-32 w-24 shrink-0 overflow-hidden rounded-xl border border-closet-pink/50 bg-closet-blush/40 shadow-sm">
+            <div className="h-32 w-24 shrink-0 overflow-hidden rounded-xl border border-closet-pink/50 bg-closet-blush/40 shadow-xs">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={getGalleryAdminImageSrc(pendingRemove.viewUrl, { driveFileId: pendingRemove.driveFileId, width: ADMIN_GALLERY_THUMB_WIDTH, version: resolveImageCacheVersion(pendingRemove) })}
@@ -1557,7 +1557,7 @@ export default function AdminGalleryManager({
                       key={cosplay.id}
                       type="button"
                       onClick={() => toggleBulkTagCosplay(cosplay.id)}
-                      className="rounded-xl border border-closet-rose/40 bg-white px-3 py-2 text-left text-sm font-semibold text-closet-brown shadow-sm transition hover:border-closet-rose hover:bg-closet-blush/30"
+                      className="rounded-xl border border-closet-rose/40 bg-white px-3 py-2 text-left text-sm font-semibold text-closet-brown shadow-xs transition hover:border-closet-rose hover:bg-closet-blush/30"
                     >
                       {cosplay.character}
                       <span className="block text-[10px] font-medium text-closet-brown-light">
